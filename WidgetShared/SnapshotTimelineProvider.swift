@@ -19,6 +19,9 @@ struct SnapshotEntry: TimelineEntry, Equatable {
     var aggregate: FleetAggregate
     /// Per-server slices carried in fleet (Auto) mode.
     var fleetServers: [ServerCache]
+    /// When the underlying data was captured (for the "as of" clock), distinct
+    /// from `date`, which WidgetKit treats as validity-from and MUST be now.
+    var capturedAt: Double?
     /// Label of the resolved target ("Auto", server label, custom URL).
     var targetLabel: String
 
@@ -26,6 +29,24 @@ struct SnapshotEntry: TimelineEntry, Equatable {
         SnapshotEntry(
             date: .now, mode: .missing("Open SplashMon to add a server"),
             server: nil, aggregate: FleetAggregate(), fleetServers: [], targetLabel: "SplashMon")
+    }
+
+    init(
+        date: Date = .now,
+        mode: Mode,
+        server: ServerCache? = nil,
+        capturedAt: Double? = nil,
+        aggregate: FleetAggregate = FleetAggregate(),
+        fleetServers: [ServerCache] = [],
+        targetLabel: String = "SplashMon"
+    ) {
+        self.date = date
+        self.mode = mode
+        self.server = server
+        self.capturedAt = capturedAt
+        self.aggregate = aggregate
+        self.fleetServers = fleetServers
+        self.targetLabel = targetLabel
     }
 
     /// Deep link tapped through to the app.
@@ -87,13 +108,14 @@ struct SnapshotTimelineProvider: AppIntentTimelineProvider {
                cacheStore.isFresh(cache, now: now)
             {
                 return SnapshotEntry(
-                    date: Date(timeIntervalSince1970: now), mode: .server, server: match,
-                    aggregate: cache.aggregate, fleetServers: cache.servers, targetLabel: target.label)
+                    date: .now, mode: .server, server: match, capturedAt: cache.updatedAt,
+                    aggregate: cache.aggregate, fleetServers: cache.servers,
+                    targetLabel: target.label)
             }
             // 2) Stale/missing → self-sufficient direct fetch.
             if let fetched = await directFetch(target: target) {
                 return SnapshotEntry(
-                    date: Date(timeIntervalSince1970: now), mode: .server, server: fetched,
+                    date: .now, mode: .server, server: fetched, capturedAt: now,
                     aggregate: FleetAggregate(onlineCount: fetched.online ? 1 : 0, totalCount: 1,
                                               totalDecodeTPS: fetched.decodeTPSLive),
                     fleetServers: [fetched], targetLabel: target.label)
@@ -101,8 +123,8 @@ struct SnapshotTimelineProvider: AppIntentTimelineProvider {
             // Fetch failed; fall back to any cached slice however old.
             if let cache, let match = matchingServer(target, in: cache.servers) {
                 return SnapshotEntry(
-                    date: Date(timeIntervalSince1970: cache.updatedAt), mode: .server,
-                    server: match, aggregate: cache.aggregate, fleetServers: cache.servers,
+                    date: .now, mode: .server, server: match, capturedAt: cache.updatedAt,
+                    aggregate: cache.aggregate, fleetServers: cache.servers,
                     targetLabel: target.label)
             }
             return SnapshotEntry(
@@ -116,20 +138,20 @@ struct SnapshotTimelineProvider: AppIntentTimelineProvider {
             let age = now - cache.updatedAt
             if age < 600 {
                 return SnapshotEntry(
-                    date: Date(timeIntervalSince1970: cache.updatedAt), mode: .fleet,
-                    server: nil, aggregate: cache.aggregate, fleetServers: cache.servers,
+                    date: .now, mode: .fleet, capturedAt: cache.updatedAt,
+                    aggregate: cache.aggregate, fleetServers: cache.servers,
                     targetLabel: "Auto (fleet)")
             }
             // Try fetching every configured server once, best effort.
             if let fetched = await directFetchAll(monitorConfig: monitorConfig) {
                 let rebuilt = FleetCache.make(snapshots: fetched, now: now)
                 return SnapshotEntry(
-                    date: Date(timeIntervalSince1970: now), mode: .fleet, server: nil,
+                    date: .now, mode: .fleet, capturedAt: now,
                     aggregate: rebuilt.aggregate, fleetServers: rebuilt.servers,
                     targetLabel: "Auto (fleet)")
             }
             return SnapshotEntry(
-                date: Date(timeIntervalSince1970: cache.updatedAt), mode: .fleet, server: nil,
+                date: .now, mode: .fleet, capturedAt: cache.updatedAt,
                 aggregate: cache.aggregate, fleetServers: cache.servers,
                 targetLabel: "Auto (fleet)")
         }

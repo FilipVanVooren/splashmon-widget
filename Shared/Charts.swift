@@ -2,6 +2,10 @@ import SwiftUI
 
 /// Dependency-free sparkline (the widget extension stays light, and the app
 /// and widgets draw pixel-identical trends). Port of the TUI's spark concept.
+///
+/// Implemented with plain `Shape`s rather than `Canvas`: Canvas rasterisation
+/// is unreliable inside WidgetKit extension processes (macOS desktop widgets
+/// rendered fully blank with it), while Shape/Path drawing is bedrock.
 public struct Sparkline: View {
     public var values: [Double]
     public var height: CGFloat
@@ -18,57 +22,25 @@ public struct Sparkline: View {
     }
 
     public var body: some View {
-        Canvas { context, size in
-            guard size.width > 2, size.height > 2 else { return }
-            let usable = Array(values.suffix(120))
-            guard !usable.isEmpty else { return }
-
-            let peak = max(usable.max() ?? 0, 0.0001)
-            let count = max(usable.count, 2)
-            let stepX = size.width / CGFloat(count - 1)
-
-            func point(at index: Int) -> CGPoint {
-                let value = usable[index]
-                let y = size.height - CGFloat(value / peak) * (size.height - lineWidth)
-                    - lineWidth / 2
-                return CGPoint(x: CGFloat(index) * stepX, y: max(lineWidth / 2, min(y, size.height)))
-            }
-
+        ZStack(alignment: .bottom) {
             // Flat zero baseline so idle servers still read as "a line".
-            var basePath = Path()
-            basePath.move(to: CGPoint(x: 0, y: size.height - lineWidth / 2))
-            basePath.addLine(to: CGPoint(x: size.width, y: size.height - lineWidth / 2))
-            context.stroke(
-                basePath, with: .color(.secondary.opacity(0.25)), lineWidth: lineWidth * 0.6)
+            Rectangle()
+                .fill(Color.secondary.opacity(0.25))
+                .frame(height: max(1, lineWidth * 0.6))
 
-            guard usable.count > 1 else {
-                let y = point(at: 0).y
-                var dot = Path()
-                dot.move(to: CGPoint(x: size.width / 2, y: y))
-                dot.addLine(to: CGPoint(x: size.width / 2 + 0.1, y: y))
-                context.stroke(dot, with: .color(Color.accentColor), lineWidth: lineWidth * 2)
-                _ = y
-                return
+            if !values.isEmpty {
+                SparklineFillShape(values: values)
+                    .fill(
+                        LinearGradient(
+                            colors: [Color.accentColor.opacity(0.35), .clear],
+                            startPoint: .top, endPoint: .bottom)
+                    )
+                    .opacity(fill ? 1 : 0)
+                SparklineLineShape(values: values)
+                    .stroke(
+                        Color.accentColor,
+                        style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
             }
-
-            var line = Path()
-            line.move(to: point(at: 0))
-            for index in 1..<usable.count {
-                line.addLine(to: point(at: index))
-            }
-            if fill {
-                var area = line
-                area.addLine(to: CGPoint(x: size.width, y: size.height))
-                area.addLine(to: CGPoint(x: 0, y: size.height))
-                area.closeSubpath()
-                context.fill(
-                    area,
-                    with: .linearGradient(
-                        Gradient(colors: [Color.accentColor.opacity(0.35), .clear]),
-                        startPoint: CGPoint(x: 0, y: 0),
-                        endPoint: CGPoint(x: 0, y: size.height)))
-            }
-            context.stroke(line, with: .color(Color.accentColor), style: StrokeStyle(lineWidth: lineWidth, lineJoin: .round))
         }
         .frame(height: height)
         .accessibilityLabel(accessibilitySummary)
@@ -77,6 +49,62 @@ public struct Sparkline: View {
     private var accessibilitySummary: String {
         guard let latest = values.last else { return "No throughput history" }
         return String(format: "Throughput trend, latest %.0f tokens per second", latest)
+    }
+}
+
+/// Polyline through normalised samples; a lone sample flattens across the
+/// width so first paints still show a level.
+struct SparklineLineShape: Shape {
+    var values: [Double]
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let points = Self.points(values, in: rect)
+        guard let first = points.first else { return path }
+        path.move(to: first)
+        for point in points.dropFirst() {
+            path.addLine(to: point)
+        }
+        return path
+    }
+
+    /// Area under the polyline, closed along the bottom edge.
+    static func points(_ samples: [Double], in rect: CGRect) -> [CGPoint] {
+        guard !samples.isEmpty, rect.width > 1, rect.height > 1 else { return [] }
+        let peak = max(samples.max() ?? 0, 0.0001)
+        let usableHeight = rect.height
+        func y(for value: Double) -> CGFloat {
+            let ratio = CGFloat(value / peak)
+            return rect.maxY - ratio * usableHeight
+        }
+        if samples.count == 1 {
+            let flat = y(for: samples[0])
+            return [CGPoint(x: rect.minX, y: flat), CGPoint(x: rect.maxX, y: flat)]
+        }
+        let stepX = rect.width / CGFloat(samples.count - 1)
+        return samples.enumerated().map { index, value in
+            CGPoint(
+                x: rect.minX + CGFloat(index) * stepX,
+                y: min(rect.maxY, max(rect.minY, y(for: value))))
+        }
+    }
+}
+
+struct SparklineFillShape: Shape {
+    var values: [Double]
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let points = SparklineLineShape.points(values, in: rect)
+        guard let first = points.first else { return path }
+        path.move(to: CGPoint(x: first.x, y: rect.maxY))
+        path.addLine(to: first)
+        for point in points.dropFirst() {
+            path.addLine(to: point)
+        }
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+        path.closeSubpath()
+        return path
     }
 }
 

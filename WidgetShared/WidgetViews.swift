@@ -309,7 +309,7 @@ struct MediumWidgetLayout: View {
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .padding(5)
-                .background(.thinMaterial, in: Circle())
+                .background(Color.secondary.opacity(0.18), in: Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Refresh widget")
@@ -439,7 +439,7 @@ struct LargeWidgetLayout: View {
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(.secondary)
                                 .padding(5)
-                                .background(.thinMaterial, in: Circle())
+                                .background(Color.secondary.opacity(0.18), in: Circle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Refresh widget")
@@ -536,11 +536,11 @@ struct LargeWidgetLayout: View {
                         value: "\(Formatting.humanBytes(Double(used)))/\(Formatting.humanBytes(Double(limit)))")
                 }
                 Spacer()
-                if let updated = Optional(entry.date.timeIntervalSince1970) {
-                    Text(Formatting.clock(timestamp: updated))
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.tertiary)
-                }
+                Text(
+                    Formatting.clock(timestamp: entry.capturedAt ?? entry.date.timeIntervalSince1970)
+                )
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(.tertiary)
             }
             .font(.caption2)
         }
@@ -610,6 +610,8 @@ struct CircularWidgetLayout: View {
                             .minimumScaleFactor(0.5)
                         Text("t/s").font(.system(size: 8)).foregroundStyle(.secondary)
                     }
+                } else {
+                    Image(systemName: "gauge.with.dots.needle.bottom.50percent")
                 }
             }
         }
@@ -631,6 +633,8 @@ struct InlineWidgetLayout: View {
                 if let server = entry.server {
                     Text(
                         "\(server.online ? "●" : "○") \(server.label) \(compactRate(server.decodeTPSLive)) t/s")
+                } else {
+                    Text("SplashMon")
                 }
             }
         }
