@@ -12,6 +12,9 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(MonitorModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    #if os(macOS)
+    @Environment(\.openWindow) private var openWindow
+    #endif
     @State private var draft: MonitorConfig
     @AppStorage(ThemePreference.storageKey) private var appearance = "system"
     /// Per-row URL validation feedback, keyed by server id.
@@ -147,6 +150,11 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         Section("About") {
+            #if os(macOS)
+            Button("Open in-app help…") {
+                openWindow(id: "help")
+            }
+            #endif
             LabeledContent("Version", value: "\(BuildInfo.version) (\(BuildInfo.build))")
             LabeledContent("Monitors", value: "Splash inference servers (/status)")
             Link(destination: URL(string: "https://github.com/incoai/splash")!) {

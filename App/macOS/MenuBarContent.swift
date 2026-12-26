@@ -8,7 +8,6 @@ import SwiftUI
 struct MenuBarContent: View {
     @Environment(MonitorModel.self) private var model
     @Environment(\.openWindow) private var openWindow
-
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
@@ -49,6 +48,9 @@ struct MenuBarContent: View {
                 Button("Settings…") {
                     model.showSettings = true
                     openWindow(id: "main")
+                }
+                Button("Help…") {
+                    openWindow(id: "help")
                 }
             }
             .buttonStyle(.link)

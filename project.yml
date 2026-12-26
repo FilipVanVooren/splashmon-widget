@@ -47,8 +47,8 @@ targets:
       path: App/iOS/Info.plist
       properties:
         CFBundleDisplayName: SplashMon
-        CFBundleShortVersionString: "1.3.1"
-        CFBundleVersion: "5"
+        CFBundleShortVersionString: "1.3.2"
+        CFBundleVersion: "6"
         CFBundleDevelopmentRegion: en
         CFBundleURLTypes:
           - CFBundleURLName: dev.splashmon.app.ios
@@ -99,8 +99,8 @@ targets:
       path: App/macOS/Info.plist
       properties:
         CFBundleDisplayName: SplashMon
-        CFBundleShortVersionString: "1.3.1"
-        CFBundleVersion: "5"
+        CFBundleShortVersionString: "1.3.2"
+        CFBundleVersion: "6"
         CFBundleDevelopmentRegion: en
         CFBundleURLTypes:
           - CFBundleURLName: dev.splashmon.app.macos
@@ -138,8 +138,8 @@ targets:
       path: Widget/iOS/Info.plist
       properties:
         CFBundleDisplayName: SplashMon Widget
-        CFBundleShortVersionString: "1.3.1"
-        CFBundleVersion: "5"
+        CFBundleShortVersionString: "1.3.2"
+        CFBundleVersion: "6"
         CFBundleDevelopmentRegion: en
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
@@ -172,8 +172,8 @@ targets:
       path: Widget/macOS/Info.plist
       properties:
         CFBundleDisplayName: SplashMon Widget
-        CFBundleShortVersionString: "1.3.1"
-        CFBundleVersion: "5"
+        CFBundleShortVersionString: "1.3.2"
+        CFBundleVersion: "6"
         CFBundleDevelopmentRegion: en
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

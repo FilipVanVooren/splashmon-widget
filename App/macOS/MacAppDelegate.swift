@@ -12,9 +12,19 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     static let menuProxy = HelpMenuProxy()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // SwiftUI builds the main menu around scene setup; hop a turn so it
-        // exists, and retry on activation in case it lands later.
+        // SwiftUI builds the main menu around scene setup — often *after*
+        // launch notifications fire, and no further activation events arrive
+        // while the app stays focused. Retry on a short timer until the Help
+        // menu exists (or we give up after ~60 s).
         DispatchQueue.main.async { Self.installHelpMenuItem() }
+        Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
+            Self.installHelpMenuItem()
+            if Self.installed || Self.attempts > 60 {
+                timer.invalidate()
+            } else {
+                Self.attempts += 1
+            }
+        }
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
@@ -22,6 +32,7 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private static var installed = false
+    private static var attempts = 0
 
     private static func installHelpMenuItem() {
         guard !installed else { return }

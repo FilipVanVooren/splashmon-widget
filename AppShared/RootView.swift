@@ -28,7 +28,7 @@ public struct RootView: View {
         @Bindable var model = model
 
         NavigationSplitView {
-            FleetSidebar(selectedURL: model.selectedURL) { url in
+            FleetSidebar(selectedURL: model.selectedURL, onShowHelp: openHelp) { url in
                 model.select(url: url)
             }
             .refreshable {

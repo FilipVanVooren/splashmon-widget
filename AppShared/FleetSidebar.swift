@@ -6,6 +6,9 @@ import SwiftUI
 struct FleetSidebar: View {
     @Environment(MonitorModel.self) private var model
     var selectedURL: String?
+    /// Opens the in-app guide; threaded from RootView (window on macOS,
+    /// sheet on iOS).
+    var onShowHelp: () -> Void
     var onSelect: (String?) -> Void
 
     var body: some View {
@@ -38,7 +41,7 @@ struct FleetSidebar: View {
                 .padding(.vertical, 8)
             } else if !model.snapshots.isEmpty {
                 Divider()
-                FleetFooter()
+                FleetFooter(onShowHelp: onShowHelp)
             }
         }
     }
@@ -86,9 +89,11 @@ struct ServerCardRow: View {
     }
 }
 
-/// Sidebar footer: fleet aggregate, brand + version, and freshness.
+/// Sidebar footer: fleet aggregate, brand + version, freshness, and a
+/// permanently visible help button.
 struct FleetFooter: View {
     @Environment(MonitorModel.self) private var model
+    var onShowHelp: () -> Void
 
     var body: some View {
         HStack {
@@ -111,6 +116,14 @@ struct FleetFooter: View {
                 }
             }
             Spacer()
+            Button(action: onShowHelp) {
+                Image(systemName: "questionmark.circle")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .help("SplashMon help — what the numbers mean")
+            .accessibilityLabel("Open help")
             if model.paused {
                 Image(systemName: "pause.circle.fill")
                     .foregroundStyle(.yellow)
