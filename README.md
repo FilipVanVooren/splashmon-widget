@@ -12,6 +12,19 @@ beyond `GET /status`.
 
 ![Platform matrix](docs/platforms.svg)
 
+## Prebuilt binaries (install without building)
+
+Each tag carries ready-to-install artifacts on the
+[Releases page](https://github.com/FilipVanVooren/splashmon-widget/releases):
+
+| Artifact | Devices | Notes |
+|---|---|---|
+| `SplashMon-macOS-universal.dmg` / `.zip` | MacBook & Mac Studio (Apple Silicon **and** Intel) | Ad-hoc signed, widgets embedded. No Developer-ID notarisation yet: on first launch right-click → **Open** (or `xattr -dr com.apple.quarantine /Applications/SplashMon.app`). |
+| `SplashMon-ios-unsigned.ipa` | iPhone & iPad | Unsigned out of necessity (no provisioning profile exists outside an authenticated Apple-ID session). Install with any sideloader — AltStore, SideStore, SlowBike… — using your own free Apple ID; no compiling anywhere. Widget extension included; free personal teams re-sign every 7 days. |
+
+Building from source stays fully supported (and is what CI keeps honest); the
+binaries exist so day-to-day use needs zero toolchain.
+
 ## What you get
 
 | Surface | Highlights |
