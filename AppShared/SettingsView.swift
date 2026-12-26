@@ -5,6 +5,10 @@ import SwiftUI
 /// flags (--url/--api-key/--interval/--demo). Edits stage into a draft and
 /// apply through `MonitorModel.applyConfig`, which restarts polling and asks
 /// WidgetKit to reload timelines.
+///
+/// Layout notes (v1.1 rework): grouped form style for breathing room, every
+/// input gets an explicit caption (no placeholder-only rows), and on macOS the
+/// sheet is pinned to a comfortable fixed size instead of hugging content.
 struct SettingsView: View {
     @Environment(MonitorModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -21,76 +25,15 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    ForEach(Array(draft.servers.enumerated()), id: \.element.id) { index, server in
-                        ServerRow(
-                            server: serverBinding(at: index),
-                            index: index,
-                            count: draft.servers.count,
-                            isInvalid: invalidRows.contains(server.id),
-                            onMoveUp: { move(from: index, by: -1) },
-                            onMoveDown: { move(from: index, by: 1) },
-                            onDelete: { delete(at: index) })
-                    }
-                    Button {
-                        addServer()
-                    } label: {
-                        Label("Add server", systemImage: "plus")
-                    }
-                } header: {
-                    Text("Servers")
-                } footer: {
-                    Text(
-                        "Bare host:port or full http(s) URL. Unix-socket servers aren't supported — run splash serve on TCP.")
-                }
-
-                Section("Monitoring") {
-                    HStack {
-                        Text("Poll interval")
-                        Slider(
-                            value: $draft.pollIntervalSeconds, in: 0.25...10, step: 0.25)
-                        Text("\(draft.pollIntervalSeconds, specifier: "%.2f")s")
-                            .monospacedDigit()
-                            .foregroundStyle(.secondary)
-                            .frame(width: 52, alignment: .trailing)
-                    }
-                    Toggle("Demo mode", isOn: $draft.demoEnabled)
-                    if draft.demoEnabled {
-                        Stepper(
-                            "Simulated servers: \(draft.demoServerCount)",
-                            value: $draft.demoServerCount, in: 1...4
-                        )
-                        .disabled(!draft.demoEnabled)
-                    }
-                }
-
-                Section("Widgets") {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Label(
-                            "iPhone / iPad: long-press the Home Screen → + → search “SplashMon”.",
-                            systemImage: "iphone")
-                        Label(
-                            "Lock Screen & StandBy: customize → Widgets → SplashMon (rectangular/circular).",
-                            systemImage: "lock.fill")
-                        Label(
-                            "Mac: right-click the desktop → Edit Widgets… (or Notification Center).",
-                            systemImage: "desktopcomputer")
-                        Label(
-                            "Widgets refresh about once a minute while this app runs anywhere on your account, and fetch directly when the cache goes stale.",
-                            systemImage: "arrow.triangle.2.circlepath")
-                    }
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                }
-
-                Section("About") {
-                    LabeledContent("Version", value: "1.0")
-                    LabeledContent("Monitors", value: "Splash inference servers (/status)")
-                    Link(destination: URL(string: "https://github.com/incoai/splash")!) {
-                        Text("About Splash")
-                    }
-                }
+                serversSection
+                monitoringSection
+                widgetsSection
+                aboutSection
             }
+            .formStyle(.grouped)
+            #if os(macOS)
+            .frame(minWidth: 700, idealWidth: 760, minHeight: 640, idealHeight: 720)
+            #endif
             .navigationTitle("Settings")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -109,6 +52,87 @@ struct SettingsView: View {
             .task {
                 draft = model.config
                 revalidate()
+            }
+        }
+    }
+
+    // MARK: Sections
+
+    private var serversSection: some View {
+        Section {
+            ForEach(Array(draft.servers.enumerated()), id: \.element.id) { index, server in
+                ServerRow(
+                    server: serverBinding(at: index),
+                    index: index,
+                    count: draft.servers.count,
+                    isInvalid: invalidRows.contains(server.id),
+                    onMoveUp: { move(from: index, by: -1) },
+                    onMoveDown: { move(from: index, by: 1) },
+                    onDelete: { delete(at: index) })
+            }
+            Button {
+                addServer()
+            } label: {
+                Label("Add server", systemImage: "plus")
+            }
+        } header: {
+            Text("Servers")
+        } footer: {
+            Text(
+                "Bare host:port or full http(s) URL. Unix-socket servers aren't supported — run splash serve on TCP.")
+            .font(.caption)
+        }
+    }
+
+    private var monitoringSection: some View {
+        Section("Monitoring") {
+            HStack(spacing: 12) {
+                Text("Poll interval")
+                Slider(value: $draft.pollIntervalSeconds, in: 0.25...10, step: 0.25)
+                Text("\(draft.pollIntervalSeconds, specifier: "%.2f")s")
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                    .frame(width: 56, alignment: .trailing)
+            }
+            .padding(.vertical, 4)
+
+            Toggle("Demo mode", isOn: $draft.demoEnabled)
+                .padding(.vertical, 2)
+            if draft.demoEnabled {
+                Stepper(value: $draft.demoServerCount, in: 1...4) {
+                    Text("Simulated servers: \(draft.demoServerCount)")
+                }
+                .padding(.vertical, 2)
+            }
+        }
+    }
+
+    private var widgetsSection: some View {
+        Section("Widgets") {
+            VStack(alignment: .leading, spacing: 8) {
+                HelpLine(
+                    icon: "iphone",
+                    text: "iPhone / iPad: long-press the Home Screen → + → search “SplashMon”.")
+                HelpLine(
+                    icon: "lock.fill",
+                    text: "Lock Screen & StandBy: customize → Widgets → SplashMon (rectangular/circular).")
+                HelpLine(
+                    icon: "desktopcomputer",
+                    text: "Mac: right-click the desktop → Edit Widgets… (or Notification Center).")
+                HelpLine(
+                    icon: "arrow.triangle.2.circlepath",
+                    text: "Widgets refresh about once a minute while this app runs anywhere on your account, and fetch directly when the cache goes stale.")
+            }
+            .padding(.vertical, 4)
+        }
+    }
+
+    private var aboutSection: some View {
+        Section("About") {
+            LabeledContent("Version", value: "1.1")
+            LabeledContent("Monitors", value: "Splash inference servers (/status)")
+            Link(destination: URL(string: "https://github.com/incoai/splash")!) {
+                Text("About Splash")
             }
         }
     }
@@ -162,8 +186,8 @@ struct SettingsView: View {
     }
 }
 
-/// One editable server row: label, URL, optional API key, validity dot,
-/// reorder + delete controls.
+/// One editable server: validity dot + label on the first line, then clearly
+/// labelled URL and API-key fields with room to breathe.
 private struct ServerRow: View {
     @Binding var server: ServerConfig
     var index: Int
@@ -174,33 +198,48 @@ private struct ServerRow: View {
     var onDelete: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
                 Image(systemName: isInvalid ? "xmark.circle.fill" : "checkmark.circle.fill")
-                    .foregroundStyle(isInvalid ? .red : .green)
+                    .foregroundStyle(isInvalid ? Color.red : Color.green)
                     .accessibilityLabel(isInvalid ? "Invalid URL" : "Valid URL")
                 TextField("Label", text: $server.label)
                     .textFieldStyle(.roundedBorder)
-                Spacer(minLength: 8)
+                Spacer(minLength: 12)
                 Button(action: onMoveUp) {
                     Image(systemName: "chevron.up")
                 }
                 .disabled(index == 0)
+                .help("Move up")
                 Button(action: onMoveDown) {
                     Image(systemName: "chevron.down")
                 }
                 .disabled(index == count - 1)
+                .help("Move down")
                 Button(role: .destructive, action: onDelete) {
                     Image(systemName: "trash")
                 }
+                .help("Remove server")
             }
-            TextField("host:port or http://…", text: $server.url)
-                .textFieldStyle(.roundedBorder)
-                .font(.system(.body, design: .monospaced))
-            SecureField("API key (optional)", text: apiKeyBinding)
-                .textFieldStyle(.roundedBorder)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Server URL")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                TextField("host:port or http://…", text: $server.url)
+                    .textFieldStyle(.roundedBorder)
+                    .font(.system(.body, design: .monospaced))
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text("API key (optional)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                SecureField("Bearer token, if the server requires one", text: apiKeyBinding)
+                    .textFieldStyle(.roundedBorder)
+            }
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 6)
     }
 
     private var apiKeyBinding: Binding<String> {
@@ -208,5 +247,23 @@ private struct ServerRow: View {
             get: { server.apiKey ?? "" },
             set: { server.apiKey = $0.isEmpty ? nil : $0 }
         )
+    }
+}
+
+/// Icon + text row used in the widget help section.
+private struct HelpLine: View {
+    var icon: String
+    var text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: icon)
+                .foregroundStyle(.secondary)
+                .frame(width: 16)
+            Text(text)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.footnote)
     }
 }

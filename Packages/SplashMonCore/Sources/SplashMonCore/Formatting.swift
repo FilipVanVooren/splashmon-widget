@@ -110,6 +110,16 @@ public enum Formatting {
         return String(format: "%dd%02dh", days, restHours)
     }
 
+    /// Human freshness string for a past timestamp: "just now", "42s ago",
+    /// "7m ago", "2h 05m ago".
+    public static func relativeAge(of date: Date, now: Date = Date()) -> String {
+        let seconds = max(0, Int(now.timeIntervalSince(date)))
+        if seconds < 3 { return "just now" }
+        if seconds < 60 { return "\(seconds)s ago" }
+        if seconds < 3600 { return "\(seconds / 60)m ago" }
+        return "\(seconds / 3600)h \(String(format: "%02d", (seconds % 3600) / 60))m ago"
+    }
+
     /// Local HH:MM:SS for a timestamp (default now).
     public static func clock(timestamp: Double? = nil) -> String {
         let date = Date(timeIntervalSince1970: timestamp ?? Date().timeIntervalSince1970)

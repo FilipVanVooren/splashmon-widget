@@ -114,44 +114,47 @@ public struct RootView: View {
     }
 }
 
-/// One-line global header like the TUI status bar:
-/// `n server(s) · Σ x t/s decode · ●○ dots · k down · HH:MM:SS`.
+/// Lean global header for the toolbar: the headline number first, everything
+/// else demoted or dropped (per-server dots live in the sidebar, the clock was
+/// noise at toolbar size).
 struct AggregateHeader: View {
     @Environment(MonitorModel.self) private var model
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { _ in
-            HStack(spacing: 6) {
-                if model.snapshots.isEmpty {
-                    Text("connecting…")
+        TimelineView(.periodic(from: .now, by: 2)) { _ in
+            if model.snapshots.isEmpty {
+                Text("connecting…")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else {
+                let online = model.snapshots.filter(\.online)
+                let total = online.reduce(0.0) { partial, snap in
+                    let rate = model.rates[snap.url]?.decodeTPS ?? snap.engine.decodeTPS
+                    return partial + (rate ?? 0)
+                }
+                let downs = model.snapshots.count - online.count
+                HStack(spacing: 10) {
+                    Text("Σ \(Formatting.humanRate(total))")
+                        .font(.headline.monospacedDigit())
+                    Text("decode")
+                        .font(.caption)
                         .foregroundStyle(.secondary)
-                } else {
-                    let online = model.snapshots.filter(\.online)
-                    let total = online.reduce(0.0) { partial, snap in
-                        let rate = model.rates[snap.url]?.decodeTPS ?? snap.engine.decodeTPS
-                        return partial + (rate ?? 0)
-                    }
-                    Text("\(model.snapshots.count) server\(model.snapshots.count == 1 ? "" : "s")")
+                    Text("\(online.count)/\(model.snapshots.count) up")
+                        .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text("Σ \(Formatting.humanRate(total)) decode")
-                        .fontWeight(.semibold)
-                    ForEach(online.prefix(6)) { snap in
-                        StatusDot(color: StatusStyle.readyDot(snap.engine.ready), size: 7,
-                                  hollow: !snap.engine.ready)
-                    }
-                    let downs = model.snapshots.count - online.count
                     if downs > 0 {
-                        Text("\(downs) down").foregroundStyle(.red)
+                        Text("\(downs) down")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.red)
                     }
                     if model.paused {
-                        Text("⏸ paused").foregroundStyle(.yellow)
+                        Image(systemName: "pause.fill")
+                            .font(.caption)
+                            .foregroundStyle(.yellow)
+                            .accessibilityLabel("Polling paused")
                     }
-                    Text(Formatting.clock())
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
                 }
             }
-            .font(.footnote)
         }
     }
 }

@@ -9,8 +9,6 @@ struct FleetSidebar: View {
     var onSelect: (String?) -> Void
 
     var body: some View {
-        @Bindable var model = model
-
         List(selection: Binding(get: { selectedURL }, set: { onSelect($0) })) {
             if model.snapshots.isEmpty && !model.paused {
                 Text("Connecting…")
@@ -25,7 +23,7 @@ struct FleetSidebar: View {
             }
         }
         .listStyle(.sidebar)
-        .navigationSplitViewColumnWidth(min: 240, ideal: 280)
+        .navigationSplitViewColumnWidth(min: 260, ideal: 300)
         .safeAreaInset(edge: .bottom) {
             if let error = model.configurationError {
                 Divider()
@@ -46,8 +44,9 @@ struct FleetSidebar: View {
     }
 }
 
-/// Compact per-server row: status dots, label/model, live TPS + mini sparkline,
-/// queue chips and a KV sliver.
+/// Compact per-server row: status dots + **label** on line one, the server
+/// **URL** on line two (or the offline error), live TPS + mini sparkline on
+/// the right. The model name rides along as a tooltip.
 struct ServerCardRow: View {
     var snapshot: ServerSnapshot
     var decodeTPS: Double?
@@ -62,11 +61,12 @@ struct ServerCardRow: View {
                         .fontWeight(.semibold)
                         .lineLimit(1)
                     if snapshot.online {
-                        StatusDot(color: StatusStyle.readyDot(snapshot.engine.ready), size: 6,
-                                  hollow: !snapshot.engine.ready)
+                        StatusDot(
+                            color: StatusStyle.readyDot(snapshot.engine.ready), size: 6,
+                            hollow: !snapshot.engine.ready)
                     }
                 }
-                Text(snapshot.online ? (snapshot.model ?? "—") : (snapshot.error ?? "offline"))
+                Text(snapshot.online ? snapshot.url : (snapshot.error ?? snapshot.url))
                     .font(.caption)
                     .foregroundStyle(snapshot.online ? Color.secondary : Color.red)
                     .lineLimit(1)
@@ -80,7 +80,8 @@ struct ServerCardRow: View {
                     .frame(width: 64)
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 5)
+        .help(snapshot.model ?? snapshot.url)
         .accessibilityElement(children: .combine)
     }
 }
@@ -99,7 +100,7 @@ struct FleetFooter: View {
                 Text("Σ \(Formatting.humanRate(total)) decode")
                     .font(.footnote.weight(.semibold))
                 if let updated = model.lastUpdated {
-                    Text("updated \(updated.formatted(.relative(presentation: .named))) ago")
+                    Text("updated \(Formatting.relativeAge(of: updated))")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }

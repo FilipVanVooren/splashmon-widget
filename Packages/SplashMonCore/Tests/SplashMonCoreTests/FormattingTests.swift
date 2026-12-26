@@ -46,6 +46,23 @@ final class FormattingTests: XCTestCase {
         XCTAssertEqual(Formatting.duration(2 * 86_400), "2d00h")
     }
 
+    func testRelativeAge() {
+        // The footer freshness string must never render "now ago" again.
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        XCTAssertEqual(
+            Formatting.relativeAge(of: now.addingTimeInterval(-0.5), now: now), "just now")
+        XCTAssertEqual(
+            Formatting.relativeAge(of: now.addingTimeInterval(-42), now: now), "42s ago")
+        XCTAssertEqual(
+            Formatting.relativeAge(of: now.addingTimeInterval(-7 * 60), now: now), "7m ago")
+        XCTAssertEqual(
+            Formatting.relativeAge(of: now.addingTimeInterval(-(2 * 3600 + 5 * 60)), now: now),
+            "2h 05m ago")
+        // Clock skew guard: future timestamps clamp, never go negative.
+        XCTAssertEqual(
+            Formatting.relativeAge(of: now.addingTimeInterval(30), now: now), "just now")
+    }
+
     func testOptionalCounterOverloads() {
         // The Int? convenience overloads used straight from parsed snapshots.
         let pages: Int? = 1_500
