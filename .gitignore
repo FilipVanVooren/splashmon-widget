@@ -1,0 +1,20 @@
+# Xcode
+build/
+DerivedData/
+*.xcresult
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+.swiftpm/
+
+# SwiftPM (package-local artifacts; the package itself is source)
+Packages/**/.build/
+Packages/**/*.xcodeproj
+
+# macOS
+.DS_Store
+
+# Python leftovers from the upstream repo experiments
+__pycache__/
+*.pyc
+.venv/

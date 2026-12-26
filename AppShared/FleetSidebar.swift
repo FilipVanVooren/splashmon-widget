@@ -1,0 +1,117 @@
+import SplashMonCore
+import SwiftUI
+
+/// Sidebar list of monitored servers — the native cousin of upstream's Fleet
+/// tab. Selection drives the detail view.
+struct FleetSidebar: View {
+    @Environment(MonitorModel.self) private var model
+    var selectedURL: String?
+    var onSelect: (String?) -> Void
+
+    var body: some View {
+        @Bindable var model = model
+
+        List(selection: Binding(get: { selectedURL }, set: { onSelect($0) })) {
+            if model.snapshots.isEmpty && !model.paused {
+                Text("Connecting…")
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(model.snapshots) { snapshot in
+                ServerCardRow(snapshot: snapshot,
+                              decodeTPS: model.rates[snapshot.url]?.decodeTPS
+                                ?? snapshot.engine.decodeTPS,
+                              spark: model.history(for: snapshot.url)?.decodeSpark ?? [])
+                    .tag(snapshot.url)
+            }
+        }
+        .listStyle(.sidebar)
+        .navigationSplitViewColumnWidth(min: 240, ideal: 280)
+        .safeAreaInset(edge: .bottom) {
+            if let error = model.configurationError {
+                Divider()
+                HStack(spacing: 6) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.red)
+                    Text(error)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+            } else if !model.snapshots.isEmpty {
+                Divider()
+                FleetFooter()
+            }
+        }
+    }
+}
+
+/// Compact per-server row: status dots, label/model, live TPS + mini sparkline,
+/// queue chips and a KV sliver.
+struct ServerCardRow: View {
+    var snapshot: ServerSnapshot
+    var decodeTPS: Double?
+    var spark: [Double]
+
+    var body: some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 5) {
+                    StatusDot(color: StatusStyle.online(snapshot.online), size: 8)
+                    Text(snapshot.label)
+                        .fontWeight(.semibold)
+                        .lineLimit(1)
+                    if snapshot.online {
+                        StatusDot(color: StatusStyle.readyDot(snapshot.engine.ready), size: 6,
+                                  hollow: !snapshot.engine.ready)
+                    }
+                }
+                Text(snapshot.online ? (snapshot.model ?? "—") : (snapshot.error ?? "offline"))
+                    .font(.caption)
+                    .foregroundStyle(snapshot.online ? Color.secondary : Color.red)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 4)
+            VStack(alignment: .trailing, spacing: 3) {
+                Text(Formatting.humanRate(decodeTPS))
+                    .font(.callout.weight(.semibold))
+                    .monospacedDigit()
+                Sparkline(values: spark, height: 16, lineWidth: 1)
+                    .frame(width: 64)
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Sidebar footer: fleet aggregate + freshness, echoing the TUI status bar.
+struct FleetFooter: View {
+    @Environment(MonitorModel.self) private var model
+
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 1) {
+                let online = model.snapshots.filter(\.online)
+                let total = online.reduce(0.0) { partial, snap in
+                    partial + (model.rates[snap.url]?.decodeTPS ?? snap.engine.decodeTPS ?? 0)
+                }
+                Text("Σ \(Formatting.humanRate(total)) decode")
+                    .font(.footnote.weight(.semibold))
+                if let updated = model.lastUpdated {
+                    Text("updated \(updated.formatted(.relative(presentation: .named))) ago")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            if model.paused {
+                Image(systemName: "pause.circle.fill")
+                    .foregroundStyle(.yellow)
+                    .help("Polling paused")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+    }
+}

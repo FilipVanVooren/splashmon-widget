@@ -1,0 +1,872 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		11B3D0916B552BFC3AEF45EE /* Charts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D37E973FC6F46F2CC15257 /* Charts.swift */; };
+		1B9CAC741C605BC0CEDACB84 /* SplashMonCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8985B2AFD9EDE146D372F0BB /* SplashMonCore */; };
+		2BF1470153949A0902A5AFF1 /* SplashMonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4ED8192B4DE0A1496456E59 /* SplashMonApp.swift */; };
+		319461482E89F5B03503B62F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B577A5F1282099CBF46B511B /* Assets.xcassets */; };
+		32F46ACFB51C502CB0024C1A /* SplashMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D05DA59DC6566A3B9BB72BF /* SplashMacApp.swift */; };
+		32FCC408924DF13E3D004DF2 /* SessionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE8DE94F056D53B4B8D9E0A1 /* SessionsView.swift */; };
+		3979BCCF74814A402C7A9F71 /* MenuBarContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DDD0E7E70E01F718F5463A4 /* MenuBarContent.swift */; };
+		39AF8365D36538B40C8DAE9C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284A19D98696CB3B8DC5A14D /* SettingsView.swift */; };
+		3E996E21325F9CDB67D95F0F /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78FB6383A43D5EBA05E9D8AA /* WidgetViews.swift */; };
+		3FE6BB7B0175CB8AD70215BB /* Charts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D37E973FC6F46F2CC15257 /* Charts.swift */; };
+		48475BB48B83EA06BC6BBCF8 /* SplashMonWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA4BEF4724A1F3190E82ABC /* SplashMonWidget.swift */; };
+		4A6EA78B3F50D1C918175B4F /* SelectServerIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4A47F8EB37A1B219B14DC1 /* SelectServerIntent.swift */; };
+		52BC0FB8B24A726F7D788651 /* MonitorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185F81A84573762032FD37F5 /* MonitorModel.swift */; };
+		55D82C6A31BA011794D40036 /* SessionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE8DE94F056D53B4B8D9E0A1 /* SessionsView.swift */; };
+		5B04FB7A98C432D451E74C10 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD7BAF23BB10F817DB1B76A /* RootView.swift */; };
+		5F2D8DB09A8FFEF6E54A1D1C /* SplashMonWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA4BEF4724A1F3190E82ABC /* SplashMonWidget.swift */; };
+		6B5442F920BA573BBB7E91AE /* SplashMonWidgetIOS.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 354B23D984099CB8217F7394 /* SplashMonWidgetIOS.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6F182E2CC310A0E776240CB6 /* SplashMonCore in Frameworks */ = {isa = PBXBuildFile; productRef = B431AAFE4A948259B70666BE /* SplashMonCore */; };
+		75B6F8FB96BACDDF3344F356 /* FleetSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C11B80883F4215CA07E900C /* FleetSidebar.swift */; };
+		7D0F410D23B0C5801D5C78FF /* Styles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8A1D7E9C5FC89E73623380 /* Styles.swift */; };
+		854AC695EE81F26CB46191C2 /* SplashMonCore in Frameworks */ = {isa = PBXBuildFile; productRef = 26E970B6D80018623EA579A0 /* SplashMonCore */; };
+		89D45701ADA998CE5B03DE50 /* SnapshotTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DF73670C4ADD87892A8325 /* SnapshotTimelineProvider.swift */; };
+		8E64216B82FE131242721DC5 /* SnapshotTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DF73670C4ADD87892A8325 /* SnapshotTimelineProvider.swift */; };
+		8E8ACBF2DFFE12ED786983CA /* MemoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C1603C37E2A6C1BC577876 /* MemoryView.swift */; };
+		95DA30C6DE0A6999B7E1DC14 /* Styles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8A1D7E9C5FC89E73623380 /* Styles.swift */; };
+		96894016D22EA54BF7E841C8 /* MonitorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185F81A84573762032FD37F5 /* MonitorModel.swift */; };
+		99B3E3A2252A282ED781C38D /* Styles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8A1D7E9C5FC89E73623380 /* Styles.swift */; };
+		9B8ED3FB8FFAE871DB39E10A /* SelectServerIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4A47F8EB37A1B219B14DC1 /* SelectServerIntent.swift */; };
+		AD99423AB86F573D1609C24D /* ServerOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F84EF7C1D72F8CFB7F3475 /* ServerOverviewView.swift */; };
+		BC95A1A9600F6DA9810E1EBB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48F3A63B1518340ED6027E41 /* Assets.xcassets */; };
+		C3ECC94BC0F1C8383978B931 /* ServerOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F84EF7C1D72F8CFB7F3475 /* ServerOverviewView.swift */; };
+		D41C8A0555A6086F00867114 /* Styles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8A1D7E9C5FC89E73623380 /* Styles.swift */; };
+		D8C1E4322D44319225459034 /* Charts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D37E973FC6F46F2CC15257 /* Charts.swift */; };
+		EAA7288199F3393EDAF73CCC /* FleetSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C11B80883F4215CA07E900C /* FleetSidebar.swift */; };
+		EDCA346726660A1FCBBD93BD /* Charts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D37E973FC6F46F2CC15257 /* Charts.swift */; };
+		EF9C6901674ADB9397D7897F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284A19D98696CB3B8DC5A14D /* SettingsView.swift */; };
+		F2622B7BF0737EDE9AFF5A32 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD7BAF23BB10F817DB1B76A /* RootView.swift */; };
+		F7A7AAEF4D1AA9FB4067661A /* SplashMonWidgetMac.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E5662D3BDC04E19B28146FDE /* SplashMonWidgetMac.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FC4B55C4CFC4EE009653237F /* MemoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C1603C37E2A6C1BC577876 /* MemoryView.swift */; };
+		FEFA7D34646EAD8137748C54 /* SplashMonCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1F4E0858FE3AAFD3129BF72C /* SplashMonCore */; };
+		FFCEDAC571CBFFAD3A3C99C0 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78FB6383A43D5EBA05E9D8AA /* WidgetViews.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8ED747B27B71ADD351C1583A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 129F8144F283A98DB1C22D97 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD8354F6AA3C1D202F5D5DE0;
+			remoteInfo = SplashMonWidgetMac;
+		};
+		FCEE179558D162DE6FC17BBD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 129F8144F283A98DB1C22D97 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B7FE60AEC14CEAAC6B7F1A9F;
+			remoteInfo = SplashMonWidgetIOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		777071B87432FCDF308E3956 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6B5442F920BA573BBB7E91AE /* SplashMonWidgetIOS.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7BDBEFBBE4AC4955894BD73E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F7A7AAEF4D1AA9FB4067661A /* SplashMonWidgetMac.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0BA4BEF4724A1F3190E82ABC /* SplashMonWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashMonWidget.swift; sourceTree = "<group>"; };
+		14DF73670C4ADD87892A8325 /* SnapshotTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotTimelineProvider.swift; sourceTree = "<group>"; };
+		185F81A84573762032FD37F5 /* MonitorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorModel.swift; sourceTree = "<group>"; };
+		284A19D98696CB3B8DC5A14D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		2C11B80883F4215CA07E900C /* FleetSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FleetSidebar.swift; sourceTree = "<group>"; };
+		2F286A25D2211B5017960044 /* SplashMonMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SplashMonMac.entitlements; sourceTree = "<group>"; };
+		354B23D984099CB8217F7394 /* SplashMonWidgetIOS.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SplashMonWidgetIOS.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		48F3A63B1518340ED6027E41 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4D05DA59DC6566A3B9BB72BF /* SplashMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashMacApp.swift; sourceTree = "<group>"; };
+		4EBB05EB7697F2FD97C6B3B7 /* SplashMonCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SplashMonCore; path = Packages/SplashMonCore; sourceTree = SOURCE_ROOT; };
+		53F7F327323277C92F954E63 /* SplashMonWidgetMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SplashMonWidgetMac.entitlements; sourceTree = "<group>"; };
+		6322272CC7370D0CAC20F8C5 /* SplashMonIOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SplashMonIOS.entitlements; sourceTree = "<group>"; };
+		63691FA650FB8344C8D2D278 /* SplashMonWidgetIOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SplashMonWidgetIOS.entitlements; sourceTree = "<group>"; };
+		6C4A47F8EB37A1B219B14DC1 /* SelectServerIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectServerIntent.swift; sourceTree = "<group>"; };
+		75A816CBA87796BD5B1D3A87 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		78FB6383A43D5EBA05E9D8AA /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
+		82E523476B8DA8A56480C0D3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8DDD0E7E70E01F718F5463A4 /* MenuBarContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarContent.swift; sourceTree = "<group>"; };
+		9C8A1D7E9C5FC89E73623380 /* Styles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Styles.swift; sourceTree = "<group>"; };
+		ACA6C9814B5D708BA925B20E /* SplashMonIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SplashMonIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B577A5F1282099CBF46B511B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D4ED8192B4DE0A1496456E59 /* SplashMonApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashMonApp.swift; sourceTree = "<group>"; };
+		E4D37E973FC6F46F2CC15257 /* Charts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Charts.swift; sourceTree = "<group>"; };
+		E5662D3BDC04E19B28146FDE /* SplashMonWidgetMac.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SplashMonWidgetMac.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7F84EF7C1D72F8CFB7F3475 /* ServerOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerOverviewView.swift; sourceTree = "<group>"; };
+		F1D21B2AE2529A1B0C5308DA /* SplashMonMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SplashMonMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F7032ADDB5C77EB1B35C2454 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F9C1603C37E2A6C1BC577876 /* MemoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryView.swift; sourceTree = "<group>"; };
+		FAD7BAF23BB10F817DB1B76A /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		FE7B79C45E68AFAEDB14B1F2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FE8DE94F056D53B4B8D9E0A1 /* SessionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0373DC507CB58BB46D075D02 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F182E2CC310A0E776240CB6 /* SplashMonCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		62F972C60B0A96E45F659FFB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				854AC695EE81F26CB46191C2 /* SplashMonCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		824337444D151B29BA509246 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FEFA7D34646EAD8137748C54 /* SplashMonCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CF18BA893CDD7C5191FE3DD0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B9CAC741C605BC0CEDACB84 /* SplashMonCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		259BB9105B0B9919D6DCA3C9 = {
+			isa = PBXGroup;
+			children = (
+				AB01F7DB89C116AA348D96EA /* App */,
+				E38651AB9953B9F591E0B0C1 /* AppShared */,
+				4CA77364A393E435B7DE85C8 /* Packages */,
+				2B50A8F009CDD365E2AF48A2 /* Shared */,
+				A0656219CB573B1007C0AECD /* Widget */,
+				436EAFEF416F27AEF5D0767C /* WidgetShared */,
+				EC20C87615B3DB868FA8B63B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2B50A8F009CDD365E2AF48A2 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E4D37E973FC6F46F2CC15257 /* Charts.swift */,
+				9C8A1D7E9C5FC89E73623380 /* Styles.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		436EAFEF416F27AEF5D0767C /* WidgetShared */ = {
+			isa = PBXGroup;
+			children = (
+				6C4A47F8EB37A1B219B14DC1 /* SelectServerIntent.swift */,
+				14DF73670C4ADD87892A8325 /* SnapshotTimelineProvider.swift */,
+				0BA4BEF4724A1F3190E82ABC /* SplashMonWidget.swift */,
+				78FB6383A43D5EBA05E9D8AA /* WidgetViews.swift */,
+			);
+			path = WidgetShared;
+			sourceTree = "<group>";
+		};
+		4CA77364A393E435B7DE85C8 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				4EBB05EB7697F2FD97C6B3B7 /* SplashMonCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		8365DE097AC57D16144FF5F5 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				B577A5F1282099CBF46B511B /* Assets.xcassets */,
+				82E523476B8DA8A56480C0D3 /* Info.plist */,
+				D4ED8192B4DE0A1496456E59 /* SplashMonApp.swift */,
+				6322272CC7370D0CAC20F8C5 /* SplashMonIOS.entitlements */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		A0656219CB573B1007C0AECD /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				AD2BEB4ECDD03FFBEC2B2123 /* iOS */,
+				DBA8BD5DF844CD9C0C11CC5C /* macOS */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		AB01F7DB89C116AA348D96EA /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8365DE097AC57D16144FF5F5 /* iOS */,
+				BA13FD5C7DBA4F3BFEDDFF43 /* macOS */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AD2BEB4ECDD03FFBEC2B2123 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				FE7B79C45E68AFAEDB14B1F2 /* Info.plist */,
+				63691FA650FB8344C8D2D278 /* SplashMonWidgetIOS.entitlements */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		BA13FD5C7DBA4F3BFEDDFF43 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				48F3A63B1518340ED6027E41 /* Assets.xcassets */,
+				75A816CBA87796BD5B1D3A87 /* Info.plist */,
+				8DDD0E7E70E01F718F5463A4 /* MenuBarContent.swift */,
+				4D05DA59DC6566A3B9BB72BF /* SplashMacApp.swift */,
+				2F286A25D2211B5017960044 /* SplashMonMac.entitlements */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		DBA8BD5DF844CD9C0C11CC5C /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				F7032ADDB5C77EB1B35C2454 /* Info.plist */,
+				53F7F327323277C92F954E63 /* SplashMonWidgetMac.entitlements */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		E38651AB9953B9F591E0B0C1 /* AppShared */ = {
+			isa = PBXGroup;
+			children = (
+				2C11B80883F4215CA07E900C /* FleetSidebar.swift */,
+				F9C1603C37E2A6C1BC577876 /* MemoryView.swift */,
+				185F81A84573762032FD37F5 /* MonitorModel.swift */,
+				FAD7BAF23BB10F817DB1B76A /* RootView.swift */,
+				E7F84EF7C1D72F8CFB7F3475 /* ServerOverviewView.swift */,
+				FE8DE94F056D53B4B8D9E0A1 /* SessionsView.swift */,
+				284A19D98696CB3B8DC5A14D /* SettingsView.swift */,
+			);
+			path = AppShared;
+			sourceTree = "<group>";
+		};
+		EC20C87615B3DB868FA8B63B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ACA6C9814B5D708BA925B20E /* SplashMonIOS.app */,
+				F1D21B2AE2529A1B0C5308DA /* SplashMonMac.app */,
+				354B23D984099CB8217F7394 /* SplashMonWidgetIOS.appex */,
+				E5662D3BDC04E19B28146FDE /* SplashMonWidgetMac.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0C29CCA6E99CE585F45E1D66 /* SplashMonIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EF0A37DA879D81EA48241672 /* Build configuration list for PBXNativeTarget "SplashMonIOS" */;
+			buildPhases = (
+				7244D55A3FCF20E67A9DAD96 /* Sources */,
+				E501CE4F05BC04E03BFD2BC7 /* Resources */,
+				CF18BA893CDD7C5191FE3DD0 /* Frameworks */,
+				777071B87432FCDF308E3956 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				76ED706A2D2DC3139D808E4C /* PBXTargetDependency */,
+			);
+			name = SplashMonIOS;
+			packageProductDependencies = (
+				8985B2AFD9EDE146D372F0BB /* SplashMonCore */,
+			);
+			productName = SplashMonIOS;
+			productReference = ACA6C9814B5D708BA925B20E /* SplashMonIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AD8354F6AA3C1D202F5D5DE0 /* SplashMonWidgetMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4544C14C26EAA68D5C953B86 /* Build configuration list for PBXNativeTarget "SplashMonWidgetMac" */;
+			buildPhases = (
+				079FF3F177D916C602B03D7F /* Sources */,
+				62F972C60B0A96E45F659FFB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SplashMonWidgetMac;
+			packageProductDependencies = (
+				26E970B6D80018623EA579A0 /* SplashMonCore */,
+			);
+			productName = SplashMonWidgetMac;
+			productReference = E5662D3BDC04E19B28146FDE /* SplashMonWidgetMac.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B7FE60AEC14CEAAC6B7F1A9F /* SplashMonWidgetIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2C6599B417150CBF01EAB5B5 /* Build configuration list for PBXNativeTarget "SplashMonWidgetIOS" */;
+			buildPhases = (
+				8CE32C064DDEE171877DB388 /* Sources */,
+				0373DC507CB58BB46D075D02 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SplashMonWidgetIOS;
+			packageProductDependencies = (
+				B431AAFE4A948259B70666BE /* SplashMonCore */,
+			);
+			productName = SplashMonWidgetIOS;
+			productReference = 354B23D984099CB8217F7394 /* SplashMonWidgetIOS.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F01A5CC62518BFFC095F745F /* SplashMonMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EA5637E4CE331305615B3EE0 /* Build configuration list for PBXNativeTarget "SplashMonMac" */;
+			buildPhases = (
+				653BDF328D95ECE92B27A52A /* Sources */,
+				E83AF74036BCC8AB9859F04F /* Resources */,
+				824337444D151B29BA509246 /* Frameworks */,
+				7BDBEFBBE4AC4955894BD73E /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A119685AC0B86E8F8146334D /* PBXTargetDependency */,
+			);
+			name = SplashMonMac;
+			packageProductDependencies = (
+				1F4E0858FE3AAFD3129BF72C /* SplashMonCore */,
+			);
+			productName = SplashMonMac;
+			productReference = F1D21B2AE2529A1B0C5308DA /* SplashMonMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		129F8144F283A98DB1C22D97 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0C29CCA6E99CE585F45E1D66 = {
+						ProvisioningStyle = Automatic;
+					};
+					AD8354F6AA3C1D202F5D5DE0 = {
+						ProvisioningStyle = Automatic;
+					};
+					B7FE60AEC14CEAAC6B7F1A9F = {
+						ProvisioningStyle = Automatic;
+					};
+					F01A5CC62518BFFC095F745F = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = FBD807643F724727B30AF043 /* Build configuration list for PBXProject "SplashMon" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 259BB9105B0B9919D6DCA3C9;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				88FCF06BA33F37BACC42BBB9 /* XCLocalSwiftPackageReference "Packages/SplashMonCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EC20C87615B3DB868FA8B63B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0C29CCA6E99CE585F45E1D66 /* SplashMonIOS */,
+				F01A5CC62518BFFC095F745F /* SplashMonMac */,
+				B7FE60AEC14CEAAC6B7F1A9F /* SplashMonWidgetIOS */,
+				AD8354F6AA3C1D202F5D5DE0 /* SplashMonWidgetMac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E501CE4F05BC04E03BFD2BC7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				319461482E89F5B03503B62F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E83AF74036BCC8AB9859F04F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC95A1A9600F6DA9810E1EBB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		079FF3F177D916C602B03D7F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8C1E4322D44319225459034 /* Charts.swift in Sources */,
+				9B8ED3FB8FFAE871DB39E10A /* SelectServerIntent.swift in Sources */,
+				8E64216B82FE131242721DC5 /* SnapshotTimelineProvider.swift in Sources */,
+				5F2D8DB09A8FFEF6E54A1D1C /* SplashMonWidget.swift in Sources */,
+				7D0F410D23B0C5801D5C78FF /* Styles.swift in Sources */,
+				3E996E21325F9CDB67D95F0F /* WidgetViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		653BDF328D95ECE92B27A52A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDCA346726660A1FCBBD93BD /* Charts.swift in Sources */,
+				EAA7288199F3393EDAF73CCC /* FleetSidebar.swift in Sources */,
+				FC4B55C4CFC4EE009653237F /* MemoryView.swift in Sources */,
+				3979BCCF74814A402C7A9F71 /* MenuBarContent.swift in Sources */,
+				96894016D22EA54BF7E841C8 /* MonitorModel.swift in Sources */,
+				F2622B7BF0737EDE9AFF5A32 /* RootView.swift in Sources */,
+				C3ECC94BC0F1C8383978B931 /* ServerOverviewView.swift in Sources */,
+				55D82C6A31BA011794D40036 /* SessionsView.swift in Sources */,
+				EF9C6901674ADB9397D7897F /* SettingsView.swift in Sources */,
+				32F46ACFB51C502CB0024C1A /* SplashMacApp.swift in Sources */,
+				95DA30C6DE0A6999B7E1DC14 /* Styles.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7244D55A3FCF20E67A9DAD96 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				11B3D0916B552BFC3AEF45EE /* Charts.swift in Sources */,
+				75B6F8FB96BACDDF3344F356 /* FleetSidebar.swift in Sources */,
+				8E8ACBF2DFFE12ED786983CA /* MemoryView.swift in Sources */,
+				52BC0FB8B24A726F7D788651 /* MonitorModel.swift in Sources */,
+				5B04FB7A98C432D451E74C10 /* RootView.swift in Sources */,
+				AD99423AB86F573D1609C24D /* ServerOverviewView.swift in Sources */,
+				32FCC408924DF13E3D004DF2 /* SessionsView.swift in Sources */,
+				39AF8365D36538B40C8DAE9C /* SettingsView.swift in Sources */,
+				2BF1470153949A0902A5AFF1 /* SplashMonApp.swift in Sources */,
+				99B3E3A2252A282ED781C38D /* Styles.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8CE32C064DDEE171877DB388 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FE6BB7B0175CB8AD70215BB /* Charts.swift in Sources */,
+				4A6EA78B3F50D1C918175B4F /* SelectServerIntent.swift in Sources */,
+				89D45701ADA998CE5B03DE50 /* SnapshotTimelineProvider.swift in Sources */,
+				48475BB48B83EA06BC6BBCF8 /* SplashMonWidget.swift in Sources */,
+				D41C8A0555A6086F00867114 /* Styles.swift in Sources */,
+				FFCEDAC571CBFFAD3A3C99C0 /* WidgetViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		76ED706A2D2DC3139D808E4C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B7FE60AEC14CEAAC6B7F1A9F /* SplashMonWidgetIOS */;
+			targetProxy = FCEE179558D162DE6FC17BBD /* PBXContainerItemProxy */;
+		};
+		A119685AC0B86E8F8146334D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD8354F6AA3C1D202F5D5DE0 /* SplashMonWidgetMac */;
+			targetProxy = 8ED747B27B71ADD351C1583A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5D40EBBE73B0C30755E1AE82 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/macOS/SplashMonMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.splashmon.app.macos;
+				PRODUCT_NAME = SplashMon;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		62E8A51BC83A55CEF76DA086 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/iOS/SplashMonIOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/iOS/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.splashmon.app.ios;
+				PRODUCT_NAME = SplashMon;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9D608D9D950D810A92C0ED78 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/macOS/SplashMonMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.splashmon.app.macos;
+				PRODUCT_NAME = SplashMon;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		A326F93B624ED07E82F6F346 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/macOS/SplashMonWidgetMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Widget/macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.splashmon.app.macos.widget;
+				PRODUCT_NAME = SplashMonWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		B1C7E27FD580A08337B3A5B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/iOS/SplashMonWidgetIOS.entitlements;
+				INFOPLIST_FILE = Widget/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.splashmon.app.ios.widget;
+				PRODUCT_NAME = SplashMonWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C03661059258BCD5B120FBAF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/macOS/SplashMonWidgetMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Widget/macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.splashmon.app.macos.widget;
+				PRODUCT_NAME = SplashMonWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		C067203C5F243E484B9BB94D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_SWIFT_FLAGS = "";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D8FAB04D6EE696FD54FF52D7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/iOS/SplashMonWidgetIOS.entitlements;
+				INFOPLIST_FILE = Widget/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.splashmon.app.ios.widget;
+				PRODUCT_NAME = SplashMonWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E7A02B9578E2CE871E21C2FB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/iOS/SplashMonIOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/iOS/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.splashmon.app.ios;
+				PRODUCT_NAME = SplashMon;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E82693C229BD8A54B5AD1156 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2C6599B417150CBF01EAB5B5 /* Build configuration list for PBXNativeTarget "SplashMonWidgetIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D8FAB04D6EE696FD54FF52D7 /* Debug */,
+				B1C7E27FD580A08337B3A5B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4544C14C26EAA68D5C953B86 /* Build configuration list for PBXNativeTarget "SplashMonWidgetMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C03661059258BCD5B120FBAF /* Debug */,
+				A326F93B624ED07E82F6F346 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EA5637E4CE331305615B3EE0 /* Build configuration list for PBXNativeTarget "SplashMonMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9D608D9D950D810A92C0ED78 /* Debug */,
+				5D40EBBE73B0C30755E1AE82 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EF0A37DA879D81EA48241672 /* Build configuration list for PBXNativeTarget "SplashMonIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				62E8A51BC83A55CEF76DA086 /* Debug */,
+				E7A02B9578E2CE871E21C2FB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FBD807643F724727B30AF043 /* Build configuration list for PBXProject "SplashMon" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C067203C5F243E484B9BB94D /* Debug */,
+				E82693C229BD8A54B5AD1156 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		88FCF06BA33F37BACC42BBB9 /* XCLocalSwiftPackageReference "Packages/SplashMonCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SplashMonCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1F4E0858FE3AAFD3129BF72C /* SplashMonCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SplashMonCore;
+		};
+		26E970B6D80018623EA579A0 /* SplashMonCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SplashMonCore;
+		};
+		8985B2AFD9EDE146D372F0BB /* SplashMonCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SplashMonCore;
+		};
+		B431AAFE4A948259B70666BE /* SplashMonCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SplashMonCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 129F8144F283A98DB1C22D97 /* Project object */;
+}

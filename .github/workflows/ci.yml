@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  core-tests:
+    name: SplashMonCore tests
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        run: swift test
+        working-directory: Packages/SplashMonCore
+
+  build:
+    name: Build ${{ matrix.scheme }} (${{ matrix.destination }})
+    runs-on: macos-14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scheme: SplashMonMac
+            destination: generic/platform=macOS
+          - scheme: SplashMonIOS
+            destination: generic/platform=iOS
+          - scheme: SplashMonIOS
+            destination: generic/platform=iOS Simulator
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install xcodegen
+        run: brew install xcodegen
+      - name: Regenerate project (verifies project.yml)
+        run: xcodegen generate
+      - name: Assert project.yml stayed in sync
+        run: git diff --exit-code SplashMon.xcodeproj || {
+            echo "::error::SplashMon.xcodeproj is out of date — run 'xcodegen generate' and commit.";
+            exit 1; }
+      - name: Build
+        run: >
+          xcodebuild
+          -project SplashMon.xcodeproj
+          -scheme "${{ matrix.scheme }}"
+          -destination '${{ matrix.destination }}'
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO
+          build
