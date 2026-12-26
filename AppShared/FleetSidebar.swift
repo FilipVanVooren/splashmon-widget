@@ -86,23 +86,28 @@ struct ServerCardRow: View {
     }
 }
 
-/// Sidebar footer: fleet aggregate + freshness, echoing the TUI status bar.
+/// Sidebar footer: fleet aggregate, brand + version, and freshness.
 struct FleetFooter: View {
     @Environment(MonitorModel.self) private var model
 
     var body: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 2) {
                 let online = model.snapshots.filter(\.online)
                 let total = online.reduce(0.0) { partial, snap in
                     partial + (model.rates[snap.url]?.decodeTPS ?? snap.engine.decodeTPS ?? 0)
                 }
                 Text("Σ \(Formatting.humanRate(total)) decode")
                     .font(.footnote.weight(.semibold))
-                if let updated = model.lastUpdated {
-                    Text("updated \(Formatting.relativeAge(of: updated))")
-                        .font(.caption2)
+                HStack(spacing: 6) {
+                    Text(BuildInfo.brandLine)
+                        .font(.caption2.weight(.medium))
                         .foregroundStyle(.secondary)
+                    if let updated = model.lastUpdated {
+                        Text("· updated \(Formatting.relativeAge(of: updated))")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                    }
                 }
             }
             Spacer()

@@ -26,10 +26,12 @@
 		579903236BB566FFCEB11BEC /* HELP.md in Resources */ = {isa = PBXBuildFile; fileRef = F288DEA36871FFDB0D1D6F87 /* HELP.md */; };
 		5B04FB7A98C432D451E74C10 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD7BAF23BB10F817DB1B76A /* RootView.swift */; };
 		5F2D8DB09A8FFEF6E54A1D1C /* SplashMonWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA4BEF4724A1F3190E82ABC /* SplashMonWidget.swift */; };
+		604820ED0046F2DE960D268B /* BuildInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C51DAAA5EE15069B31E50F /* BuildInfo.swift */; };
 		6B5442F920BA573BBB7E91AE /* SplashMonWidgetIOS.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 354B23D984099CB8217F7394 /* SplashMonWidgetIOS.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6F182E2CC310A0E776240CB6 /* SplashMonCore in Frameworks */ = {isa = PBXBuildFile; productRef = B431AAFE4A948259B70666BE /* SplashMonCore */; };
 		75B6F8FB96BACDDF3344F356 /* FleetSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C11B80883F4215CA07E900C /* FleetSidebar.swift */; };
 		7D0F410D23B0C5801D5C78FF /* Styles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8A1D7E9C5FC89E73623380 /* Styles.swift */; };
+		7E88E9C811D6C9E25F6AD78B /* BuildInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C51DAAA5EE15069B31E50F /* BuildInfo.swift */; };
 		854AC695EE81F26CB46191C2 /* SplashMonCore in Frameworks */ = {isa = PBXBuildFile; productRef = 26E970B6D80018623EA579A0 /* SplashMonCore */; };
 		89D45701ADA998CE5B03DE50 /* SnapshotTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DF73670C4ADD87892A8325 /* SnapshotTimelineProvider.swift */; };
 		8E64216B82FE131242721DC5 /* SnapshotTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DF73670C4ADD87892A8325 /* SnapshotTimelineProvider.swift */; };
@@ -101,6 +103,7 @@
 		14DF73670C4ADD87892A8325 /* SnapshotTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotTimelineProvider.swift; sourceTree = "<group>"; };
 		185F81A84573762032FD37F5 /* MonitorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorModel.swift; sourceTree = "<group>"; };
 		284A19D98696CB3B8DC5A14D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		28C51DAAA5EE15069B31E50F /* BuildInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildInfo.swift; sourceTree = "<group>"; };
 		2C11B80883F4215CA07E900C /* FleetSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FleetSidebar.swift; sourceTree = "<group>"; };
 		2F286A25D2211B5017960044 /* SplashMonMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SplashMonMac.entitlements; sourceTree = "<group>"; };
 		354B23D984099CB8217F7394 /* SplashMonWidgetIOS.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SplashMonWidgetIOS.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -280,6 +283,7 @@
 		E38651AB9953B9F591E0B0C1 /* AppShared */ = {
 			isa = PBXGroup;
 			children = (
+				28C51DAAA5EE15069B31E50F /* BuildInfo.swift */,
 				2C11B80883F4215CA07E900C /* FleetSidebar.swift */,
 				B1BED2F053C546D0AE1F6CDA /* HelpView.swift */,
 				F9C1603C37E2A6C1BC577876 /* MemoryView.swift */,
@@ -475,6 +479,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7E88E9C811D6C9E25F6AD78B /* BuildInfo.swift in Sources */,
 				EDCA346726660A1FCBBD93BD /* Charts.swift in Sources */,
 				EAA7288199F3393EDAF73CCC /* FleetSidebar.swift in Sources */,
 				1358B48B6BBB84C32806F48D /* HelpView.swift in Sources */,
@@ -494,6 +499,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				604820ED0046F2DE960D268B /* BuildInfo.swift in Sources */,
 				11B3D0916B552BFC3AEF45EE /* Charts.swift in Sources */,
 				75B6F8FB96BACDDF3344F356 /* FleetSidebar.swift in Sources */,
 				571D7FD4DCEDB8B527FF1631 /* HelpView.swift in Sources */,

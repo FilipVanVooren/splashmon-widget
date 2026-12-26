@@ -147,10 +147,13 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         Section("About") {
-            LabeledContent("Version", value: "1.1")
+            LabeledContent("Version", value: "\(BuildInfo.version) (\(BuildInfo.build))")
             LabeledContent("Monitors", value: "Splash inference servers (/status)")
             Link(destination: URL(string: "https://github.com/incoai/splash")!) {
                 Text("About Splash")
+            }
+            Link(destination: URL(string: "https://github.com/FilipVanVooren/splashmon-widget")!) {
+                Text("splashmon-widget on GitHub")
             }
         }
     }
