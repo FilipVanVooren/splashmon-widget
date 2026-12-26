@@ -30,7 +30,7 @@ binaries exist so day-to-day use needs zero toolchain.
 | Surface | Highlights |
 |---|---|
 | **Widgets** (iOS/iPadOS/macOS) | Home-screen small/medium/large + Lock Screen & StandBy accessory families (iPhone/iPad). Live decode TPS with sparkline, KV pool bar, queue chips, TTFT, Metal footprint, top sessions. Tap to jump into the app; refresh button on medium/large. |
-| **iPhone / iPad app** | Fleet sidebar → per-server Overview / Sessions / Memory sections, pull-to-refresh, pause/resume, full server manager, demo mode. |
+| **iPhone / iPad app** | Fleet sidebar → per-server Overview / Sessions / Memory sections, pull-to-refresh, pause/resume, full server manager, demo mode, System/Light/Dark theme picker, and an in-app help guide (bundled markdown, toolbar **?**). |
 | **Mac app** | Same native app (no Catalyst) **plus a menu-bar extra**: one row per server with live TPS, fleet Σ, pause/open/settings/quit. |
 | **Core (`SplashMonCore`)** | Faithful Swift port of upstream's `/status` parsing, polling, history/live-rate derivation, formatting and demo feed — 42 unit tests mirroring the Python suite. |
 

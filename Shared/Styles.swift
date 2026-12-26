@@ -41,6 +41,20 @@ public enum StatusStyle {
     public static func readyDot(_ ready: Bool) -> Color { ready ? .green : .yellow }
 }
 
+/// User theme preference ("system" / "light" / "dark"), stored under a single
+/// key read by both the settings picker and the scene layer.
+public enum ThemePreference {
+    public static let storageKey = "splashmon.appearance"
+
+    public static func colorScheme(for key: String) -> ColorScheme? {
+        switch key {
+        case "light": return .light
+        case "dark": return .dark
+        default: return nil
+        }
+    }
+}
+
 /// Colored status dot with an optional pulse-free hollow variant.
 public struct StatusDot: View {
     public var color: Color

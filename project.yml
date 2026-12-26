@@ -38,6 +38,7 @@ targets:
       - path: Shared
       - path: AppShared
       - path: App/iOS
+      - path: docs/HELP.md
     dependencies:
       - package: SplashMonCore
       - target: SplashMonWidgetIOS
@@ -89,6 +90,7 @@ targets:
       - path: Shared
       - path: AppShared
       - path: App/macOS
+      - path: docs/HELP.md
     dependencies:
       - package: SplashMonCore
       - target: SplashMonWidgetMac

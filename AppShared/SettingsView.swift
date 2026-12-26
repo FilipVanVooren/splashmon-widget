@@ -13,6 +13,7 @@ struct SettingsView: View {
     @Environment(MonitorModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var draft: MonitorConfig
+    @AppStorage(ThemePreference.storageKey) private var appearance = "system"
     /// Per-row URL validation feedback, keyed by server id.
     @State private var invalidRows: Set<String> = []
 
@@ -27,6 +28,7 @@ struct SettingsView: View {
             Form {
                 serversSection
                 monitoringSection
+                appearanceSection
                 widgetsSection
                 aboutSection
             }
@@ -104,6 +106,22 @@ struct SettingsView: View {
                 }
                 .padding(.vertical, 2)
             }
+        }
+    }
+
+    private var appearanceSection: some View {
+        Section("Appearance") {
+            Picker("Theme", selection: $appearance) {
+                Label("System", systemImage: "circle.lefthalf.filled")
+                    .tag("system")
+                Label("Light", systemImage: "sun.max")
+                    .tag("light")
+                Label("Dark", systemImage: "moon.stars")
+                    .tag("dark")
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .padding(.vertical, 4)
         }
     }
 

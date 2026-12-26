@@ -2,12 +2,13 @@ import SplashMonCore
 import SwiftUI
 
 /// Fleet sidebar + per-server detail, mirroring upstream's tab layout
-/// (Fleet / Overview / Sessions / Memory) with the TUI status bar promoted
-/// into the toolbar.
+/// (Fleet / Overview / Sessions / Memory) with the fleet aggregate promoted
+/// into the toolbar as a live sparkline.
 public struct RootView: View {
     @Environment(MonitorModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
     @State private var section: DetailSection = .overview
+    @State private var showHelp = false
 
     enum DetailSection: String, CaseIterable, Identifiable {
         case overview = "Overview"
@@ -48,6 +49,13 @@ public struct RootView: View {
             }
             ToolbarItemGroup {
                 Button {
+                    showHelp = true
+                } label: {
+                    Label("Help", systemImage: "questionmark.circle")
+                }
+                .help("Help — what the numbers mean")
+
+                Button {
                     model.togglePaused()
                 } label: {
                     Label(
@@ -67,6 +75,9 @@ public struct RootView: View {
         .sheet(isPresented: $model.showSettings) {
             SettingsView()
         }
+        .sheet(isPresented: $showHelp) {
+            HelpView()
+        }
         .task {
             model.start()
         }
@@ -77,6 +88,10 @@ public struct RootView: View {
         }
     }
 
+    /// Detail column: segmented section picker pinned to the very top, then
+    /// the section content forced to fill from the top edge. The explicit
+    /// frames matter: without them a compact-ideal child (e.g. the empty
+    /// sessions state) lets macOS centre the whole stack vertically.
     @ViewBuilder
     private var detail: some View {
         if let snapshot = model.selectedSnapshot {
@@ -90,17 +105,22 @@ public struct RootView: View {
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .padding(.horizontal)
-                .padding(.vertical, 8)
+                .padding(.vertical, 10)
+                .frame(minHeight: 44)
 
-                switch section {
-                case .overview:
-                    ServerOverviewView(snapshot: snapshot, history: history)
-                case .sessions:
-                    SessionsView(snapshot: snapshot)
-                case .memory:
-                    MemoryView(snapshot: snapshot)
+                Group {
+                    switch section {
+                    case .overview:
+                        ServerOverviewView(snapshot: snapshot, history: history)
+                    case .sessions:
+                        SessionsView(snapshot: snapshot)
+                    case .memory:
+                        MemoryView(snapshot: snapshot)
+                    }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .navigationTitle(snapshot.model ?? snapshot.label)
         } else {
             ContentUnavailableView {
@@ -114,9 +134,9 @@ public struct RootView: View {
     }
 }
 
-/// Lean global header for the toolbar: the headline number first, everything
-/// else demoted or dropped (per-server dots live in the sidebar, the clock was
-/// noise at toolbar size).
+/// Toolbar centrepiece: fleet decode trend as a sparkline (same visual
+/// language as the sidebar rows) next to the headline Σ number. Per-server
+/// dots and the clock were removed in v1.1 — they lived better elsewhere.
 struct AggregateHeader: View {
     @Environment(MonitorModel.self) private var model
 
@@ -134,14 +154,16 @@ struct AggregateHeader: View {
                 }
                 let downs = model.snapshots.count - online.count
                 HStack(spacing: 10) {
-                    Text("Σ \(Formatting.humanRate(total))")
-                        .font(.headline.monospacedDigit())
-                    Text("decode")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text("\(online.count)/\(model.snapshots.count) up")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    Sparkline(values: model.fleetSpark, height: 20, lineWidth: 1.5)
+                        .frame(width: 110)
+                        .accessibilityLabel("Fleet decode throughput trend")
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("Σ \(Formatting.humanRate(total))")
+                            .font(.headline.monospacedDigit())
+                        Text("\(online.count)/\(model.snapshots.count) up · decode")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
                     if downs > 0 {
                         Text("\(downs) down")
                             .font(.caption.weight(.medium))

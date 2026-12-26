@@ -5,11 +5,13 @@ import SwiftUI
 @main
 struct SplashMonMacApp: App {
     @State private var model = MonitorModel()
+    @AppStorage(ThemePreference.storageKey) private var appearance = "system"
 
     var body: some Scene {
         WindowGroup(id: "main") {
             RootView()
                 .environment(model)
+                .preferredColorScheme(ThemePreference.colorScheme(for: appearance))
                 .onOpenURL { url in
                     model.handleURL(url)
                 }

@@ -20,6 +20,9 @@ public final class MonitorModel {
     public private(set) var selectedURL: String?
     public private(set) var paused = false
     public private(set) var lastUpdated: Date?
+    /// Fleet-wide decode TPS history (sum of per-server displayed rates),
+    /// feeding the toolbar sparkline. Same 120-sample window as per-server.
+    public private(set) var fleetSpark: [Double] = []
     /// Set when the server list itself is unusable (e.g. a malformed URL);
     /// surfaced in the sidebar instead of an endless “Connecting…”.
     public private(set) var configurationError: String?
@@ -131,6 +134,7 @@ public final class MonitorModel {
     private func restartPoller() {
         generation += 1
         pollTask?.cancel()
+        fleetSpark = []
         let gen = generation
         if config.demoEnabled {
             httpClient = nil
@@ -182,8 +186,20 @@ public final class MonitorModel {
         rates = store.observeAll(fetched)
         snapshots = fetched
         lastUpdated = .now
+        appendFleetSample()
         ensureSelection()
         publishToWidgets()
+    }
+
+    private func appendFleetSample() {
+        var total = 0.0
+        for snap in snapshots where snap.online {
+            total += rates[snap.url]?.decodeTPS ?? snap.engine.decodeTPS ?? 0
+        }
+        fleetSpark.append(total)
+        if fleetSpark.count > 120 {
+            fleetSpark.removeFirst(fleetSpark.count - 120)
+        }
     }
 
     private func ensureSelection() {
