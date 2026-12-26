@@ -7,8 +7,12 @@ import SwiftUI
 public struct RootView: View {
     @Environment(MonitorModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
-    @State private var section: DetailSection = .overview
+    #if os(macOS)
+    @Environment(\.openWindow) private var openWindow
+    #else
     @State private var showHelp = false
+    #endif
+    @State private var section: DetailSection = .overview
 
     enum DetailSection: String, CaseIterable, Identifiable {
         case overview = "Overview"
@@ -49,7 +53,7 @@ public struct RootView: View {
             }
             ToolbarItemGroup {
                 Button {
-                    showHelp = true
+                    openHelp()
                 } label: {
                     Label("Help", systemImage: "questionmark.circle")
                 }
@@ -75,8 +79,16 @@ public struct RootView: View {
         .sheet(isPresented: $model.showSettings) {
             SettingsView()
         }
+        #if os(iOS)
         .sheet(isPresented: $showHelp) {
             HelpView()
+        }
+        #endif
+        // The rewired macOS Help-menu item posts this notification.
+        .onReceive(
+            NotificationCenter.default.publisher(for: .splashMonOpenHelp)
+        ) { _ in
+            openHelp()
         }
         .task {
             model.start()
@@ -86,6 +98,16 @@ public struct RootView: View {
                 model.appDidEnterBackground()
             }
         }
+    }
+
+    /// Help entry point: a dedicated window on macOS (reachable from the
+    /// rewired Help menu even with no main window open), a sheet on iOS.
+    private func openHelp() {
+        #if os(macOS)
+        openWindow(id: "help")
+        #else
+        showHelp = true
+        #endif
     }
 
     /// Detail column: segmented section picker pinned to the very top, then

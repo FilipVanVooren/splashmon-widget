@@ -5,7 +5,11 @@ import SwiftUI
 /// headings, paragraphs, bullets, fenced code and rules are all it needs for
 /// a doc like ours.
 struct HelpView: View {
+    #if os(macOS)
+    @Environment(\.dismissWindow) private var dismissWindow
+    #else
     @Environment(\.dismiss) private var dismiss
+    #endif
 
     var body: some View {
         NavigationStack {
@@ -21,7 +25,7 @@ struct HelpView: View {
             .navigationTitle("Help")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
+                    Button("Close") { close() }
                 }
             }
         }
@@ -39,6 +43,15 @@ struct HelpView: View {
         The bundled help document could not be found. It ships with the app as
         `HELP.md`; reinstall or rebuild from source to restore it.
         """
+    }
+
+    /// Window on macOS, sheet on iOS/iPadOS.
+    private func close() {
+        #if os(macOS)
+        dismissWindow()
+        #else
+        dismiss()
+        #endif
     }
 }
 

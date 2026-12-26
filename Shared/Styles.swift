@@ -55,6 +55,12 @@ public enum ThemePreference {
     }
 }
 
+public extension Notification.Name {
+    /// Posted when the user asks for the in-app guide from a place that is
+    /// not a SwiftUI view (the rewired macOS Help-menu item).
+    static let splashMonOpenHelp = Notification.Name("splashmon.openHelp")
+}
+
 /// Colored status dot with an optional pulse-free hollow variant.
 public struct StatusDot: View {
     public var color: Color

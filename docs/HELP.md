@@ -5,8 +5,9 @@ and shows what they are actually doing: tokens per second, the requests in
 flight right now, and how much KV cache, Metal memory and SSD the engine is
 holding. It is read-only — every poll is a plain `GET /status`, nothing else.
 
-This document explains every number you will see. The toolbar’s **?** button
-opens it anywhere in the app.
+This document explains every number you will see. Open it any time via the
+toolbar’s **?** button, or on macOS through the menu bar:
+**Help → SplashMon Help…**.
 
 ---
 
